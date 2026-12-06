@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  /* Compense le Header sticky (h-16 = 64px) : Next.js ignore les éléments
+     sticky/fixed pour calculer la cible de scroll vers une ancre (#id),
+     sans quoi la section ciblée se retrouve masquée sous le header. */
+  scroll-padding-top: 64px;
+}
+
+body {
+  background: #ffffff;
+  color: #171717;
+  font-family: Arial, Helvetica, sans-serif;
+}

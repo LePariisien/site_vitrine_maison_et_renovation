@@ -1,0 +1,222 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  uploadedMedia Media[]
+}
+
+model Media {
+  id           String   @id @default(cuid())
+  url          String
+  altText      String?
+  width        Int?
+  height       Int?
+  mimeType     String?
+  sizeInBytes  Int?
+  createdAt    DateTime @default(now())
+
+  uploadedById String?
+  uploadedBy   User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  heroContent  HeroContent?
+  services     Service[]
+  projects     Project[]
+  siteLogo     SiteSettings? @relation("SiteLogo")
+  siteFavicon  SiteSettings? @relation("SiteFavicon")
+  ogImagePages PageSeo[]
+}
+
+model SiteSettings {
+  id            String   @id @default("singleton")
+  name          String
+  email         String
+  phone         String?
+  address       String?
+  socialLinks   Json?
+  legalInfo     Json?
+
+  logoMediaId    String? @unique
+  logo           Media?  @relation("SiteLogo", fields: [logoMediaId], references: [id], onDelete: SetNull)
+  logoHeight     Int     @default(64)
+
+  faviconMediaId String? @unique
+  favicon        Media?  @relation("SiteFavicon", fields: [faviconMediaId], references: [id], onDelete: SetNull)
+
+  updatedAt     DateTime @updatedAt
+}
+
+model HeroContent {
+  id              String   @id @default("singleton")
+  title           String
+  subtitle        String
+  primaryLabel    String
+  primaryHref     String
+  secondaryLabel  String
+  secondaryHref   String
+  trustIndicator  String?
+
+  imageMediaId    String   @unique
+  image           Media    @relation(fields: [imageMediaId], references: [id], onDelete: Restrict)
+
+  updatedAt       DateTime @updatedAt
+}
+
+model CtaContent {
+  id          String   @id @default("singleton")
+  title       String
+  subtitle    String?
+  buttonLabel String
+  buttonHref  String
+  updatedAt   DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  ctaLabel    String?
+  ctaHref     String?
+
+  imageMediaId String?
+  image        Media?  @relation(fields: [imageMediaId], references: [id], onDelete: SetNull)
+
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+  @@index([published])
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  quote       String
+  authorName  String
+  authorRole  String?
+  rating      Int?
+
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+  @@index([published])
+}
+
+model FaqItem {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+  @@index([published])
+}
+
+enum MessageStatus {
+  NEW
+  IN_PROGRESS
+  HANDLED
+  ARCHIVED
+}
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  status    MessageStatus @default(NEW)
+  isRead    Boolean       @default(false)
+  ipAddress String?
+  createdAt DateTime      @default(now())
+
+  @@index([status])
+  @@index([isRead])
+}
+
+model ContactAttempt {
+  id        String   @id @default(cuid())
+  ipAddress String
+  createdAt DateTime @default(now())
+
+  @@index([ipAddress, createdAt])
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+
+  imageMediaId String
+  image        Media   @relation(fields: [imageMediaId], references: [id], onDelete: Restrict)
+
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+  @@index([published])
+}
+
+model StaticPage {
+  id        String   @id @default(cuid())
+  pageKey   String   @unique
+  title     String
+  updatedAt DateTime @updatedAt
+
+  sections  StaticPageSection[]
+}
+
+model StaticPageSection {
+  id        String     @id @default(cuid())
+  pageId    String
+  page      StaticPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  heading   String?
+  body      String
+  order     Int        @default(0)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@index([pageId, order])
+}
+
+model SectionSetting {
+  id         String  @id @default(cuid())
+  sectionKey String  @unique
+  visible    Boolean @default(true)
+  order      Int     @default(0)
+}
+
+model PageSeo {
+  id              String   @id @default(cuid())
+  pageKey         String   @unique
+  title           String?
+  metaDescription String?
+  noIndex         Boolean  @default(false)
+
+  ogImageMediaId  String?
+  ogImage         Media?   @relation(fields: [ogImageMediaId], references: [id], onDelete: SetNull)
+}

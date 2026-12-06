@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "SiteSettings" ADD COLUMN     "logoHeight" INTEGER NOT NULL DEFAULT 64;
