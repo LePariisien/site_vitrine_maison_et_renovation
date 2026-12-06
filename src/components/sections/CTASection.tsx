@@ -9,12 +9,12 @@ type CTASectionProps = {
 export function CTASection({ content: ctaContent }: CTASectionProps) {
   return (
     <Section>
-      <div className="rounded-lg border-2 border-gray-200 bg-white px-6 py-12 text-center sm:px-12">
-        <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+      <div className="rounded-lg bg-sand px-6 py-12 text-center sm:px-12">
+        <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">
           {ctaContent.title}
         </h2>
         {ctaContent.subtitle && (
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-ink-muted">
             {ctaContent.subtitle}
           </p>
         )}

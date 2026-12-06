@@ -8,7 +8,7 @@ function CardRoot({ className, children, ...props }: CardRootProps) {
   return (
     <div
       className={cn(
-        'rounded-lg border border-gray-200 bg-white p-4 shadow-sm',
+        'rounded-lg border border-sand bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md',
         className,
       )}
       {...props}
@@ -73,7 +73,7 @@ function CardTitle<T extends ElementType = 'h3'>({
   const Component = as ?? 'h3';
   return (
     <Component
-      className={cn('text-lg font-semibold text-gray-900', className)}
+      className={cn('font-serif text-xl font-semibold text-ink', className)}
       {...props}
     >
       {children}
@@ -89,7 +89,7 @@ function CardDescription({
   ...props
 }: CardDescriptionProps) {
   return (
-    <p className={cn('mt-2 text-sm text-gray-600', className)} {...props}>
+    <p className={cn('mt-2 text-sm text-ink-muted', className)} {...props}>
       {children}
     </p>
   );
@@ -101,7 +101,7 @@ function CardFooter({ className, children, ...props }: CardFooterProps) {
   return (
     <div
       className={cn(
-        'mt-4 flex items-center gap-2 border-t border-gray-100 pt-4',
+        'mt-4 flex items-center gap-2 border-t border-sand-light pt-4',
         className,
       )}
       {...props}

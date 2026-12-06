@@ -6,9 +6,9 @@ vi.mock('next/navigation', () => ({
 }));
 vi.mock('@/lib/content', () => ({
   getSiteIdentity: vi.fn().mockResolvedValue({
-    name: 'Template Vitrine',
+    name: 'Maison & Rénovation',
     logoUrl: '/images/logo.png',
-    logoAlt: 'Logo de Template Vitrine',
+    logoAlt: 'Logo de Maison & Rénovation',
     logoHeight: 96,
   }),
 }));
@@ -33,23 +33,27 @@ describe('Header', () => {
     render(await Header());
 
     expect(getHeaderBar()).toHaveClass('h-16');
-    const logo = screen.getByRole('img', { name: 'Logo de Template Vitrine' });
+    const logo = screen.getByRole('img', {
+      name: 'Logo de Maison & Rénovation',
+    });
     expect(logo).toHaveStyle({ height: '96px', marginBlock: '-16px' });
   });
 
   it('does not apply a negative margin when the logo is at or below the bar height', async () => {
     const { getSiteIdentity } = await import('@/lib/content');
     vi.mocked(getSiteIdentity).mockResolvedValueOnce({
-      name: 'Template Vitrine',
+      name: 'Maison & Rénovation',
       logoUrl: '/images/logo.png',
-      logoAlt: 'Logo de Template Vitrine',
+      logoAlt: 'Logo de Maison & Rénovation',
       logoHeight: 64,
     });
 
     render(await Header());
 
     expect(getHeaderBar()).toHaveClass('h-16');
-    const logo = screen.getByRole('img', { name: 'Logo de Template Vitrine' });
+    const logo = screen.getByRole('img', {
+      name: 'Logo de Maison & Rénovation',
+    });
     expect(logo).toHaveStyle({ height: '64px' });
     expect(logo.style.marginBlock).toBe('');
   });

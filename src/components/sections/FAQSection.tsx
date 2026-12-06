@@ -29,7 +29,7 @@ export function FAQSection({ title, items }: FAQSectionProps) {
   return (
     <Section>
       <div className="flex flex-col gap-6">
-        <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+        <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">
           {title}
         </h2>
 
@@ -39,18 +39,18 @@ export function FAQSection({ title, items }: FAQSectionProps) {
             const answerId = `faq-answer-${item.id}`;
 
             return (
-              <div key={item.id} className="border-b border-gray-200 py-4">
+              <div key={item.id} className="border-b border-sand py-4">
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={answerId}
                   onClick={() => toggle(item.id)}
-                  className="flex w-full items-center justify-between gap-4 text-left text-base font-medium text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  className="flex w-full items-center justify-between gap-4 text-left text-base font-medium text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
                 >
                   <span>{item.question}</span>
                   <ChevronDown
                     className={cn(
-                      'h-5 w-5 shrink-0 text-gray-500 transition-transform',
+                      'h-5 w-5 shrink-0 text-brand transition-transform duration-200',
                       isOpen && 'rotate-180',
                     )}
                     aria-hidden="true"
@@ -59,7 +59,7 @@ export function FAQSection({ title, items }: FAQSectionProps) {
                 <div
                   id={answerId}
                   hidden={!isOpen}
-                  className="mt-3 text-gray-600"
+                  className="mt-3 text-ink-muted"
                 >
                   {item.answer}
                 </div>

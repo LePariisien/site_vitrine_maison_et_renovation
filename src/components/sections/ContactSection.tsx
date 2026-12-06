@@ -13,7 +13,12 @@ type ContactSectionProps = {
 };
 
 const inputClasses =
-  'rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600';
+  'rounded-md border border-sand-dark bg-white px-3 py-2 text-ink focus-visible:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand';
+
+const labelClasses = 'text-sm font-medium text-ink';
+
+const contactLinkClasses =
+  'flex items-center gap-3 text-ink-muted transition-colors duration-200 hover:text-brand';
 
 export function ContactSection({
   title,
@@ -63,7 +68,7 @@ export function ContactSection({
   return (
     <Section id={id}>
       <div className="flex flex-col gap-6">
-        <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+        <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">
           {title}
         </h2>
 
@@ -71,23 +76,32 @@ export function ContactSection({
           <div className="flex flex-col gap-4">
             <a
               href={`mailto:${contactContent.email}`}
-              className="flex items-center gap-3 text-gray-700 hover:text-blue-600"
+              className={contactLinkClasses}
             >
-              <Mail className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <Mail
+                className="h-5 w-5 shrink-0 text-brand"
+                aria-hidden="true"
+              />
               <span>{contactContent.email}</span>
             </a>
             {contactContent.phone && (
               <a
                 href={`tel:${contactContent.phone}`}
-                className="flex items-center gap-3 text-gray-700 hover:text-blue-600"
+                className={contactLinkClasses}
               >
-                <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <Phone
+                  className="h-5 w-5 shrink-0 text-brand"
+                  aria-hidden="true"
+                />
                 <span>{contactContent.phone}</span>
               </a>
             )}
             {contactContent.address && (
-              <div className="flex items-center gap-3 text-gray-700">
-                <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-3 text-ink-muted">
+                <MapPin
+                  className="h-5 w-5 shrink-0 text-brand"
+                  aria-hidden="true"
+                />
                 <span>{contactContent.address}</span>
               </div>
             )}
@@ -95,10 +109,7 @@ export function ContactSection({
 
           <form onSubmit={handleSubmit} className="flex w-full flex-col gap-6">
             <div className="flex flex-col gap-2">
-              <label
-                htmlFor="contact-name"
-                className="text-sm font-medium text-gray-900"
-              >
+              <label htmlFor="contact-name" className={labelClasses}>
                 Nom
               </label>
               <input
@@ -111,10 +122,7 @@ export function ContactSection({
             </div>
 
             <div className="flex flex-col gap-2">
-              <label
-                htmlFor="contact-email"
-                className="text-sm font-medium text-gray-900"
-              >
+              <label htmlFor="contact-email" className={labelClasses}>
                 Email
               </label>
               <input
@@ -127,10 +135,7 @@ export function ContactSection({
             </div>
 
             <div className="flex flex-col gap-2">
-              <label
-                htmlFor="contact-message"
-                className="text-sm font-medium text-gray-900"
-              >
+              <label htmlFor="contact-message" className={labelClasses}>
                 Message
               </label>
               <textarea

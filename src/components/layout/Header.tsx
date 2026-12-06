@@ -14,7 +14,7 @@ export async function Header() {
   const overflow = Math.max(0, identity.logoHeight - HEADER_HEIGHT) / 2;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white shadow-sm">
+    <header className="sticky top-0 z-50 border-b border-sand bg-ivory/95 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
         <Link href="/" className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element -- logo modifiable en admin, dimensions arbitraires inconnues à l'avance */}

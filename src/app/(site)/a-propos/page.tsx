@@ -9,17 +9,17 @@ export default async function AProposPage() {
   return (
     <Section>
       <div className="flex flex-col gap-6">
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        <h1 className="font-serif text-4xl font-semibold text-ink sm:text-5xl">
           {page.title}
         </h1>
         {page.sections.map((section, index) => (
           <div key={index} className="flex max-w-2xl flex-col gap-2">
             {section.heading && (
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="font-serif text-2xl font-semibold text-ink">
                 {section.heading}
               </h2>
             )}
-            <p className="text-lg text-gray-600">{section.body}</p>
+            <p className="text-lg text-ink-muted">{section.body}</p>
           </div>
         ))}
       </div>

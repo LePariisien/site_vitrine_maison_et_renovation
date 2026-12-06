@@ -20,9 +20,7 @@ function TestimonialRating({ rating }: { rating: number }) {
           key={index}
           className={cn(
             'h-4 w-4',
-            index < rating
-              ? 'fill-blue-600 text-blue-600'
-              : 'fill-gray-200 text-gray-200',
+            index < rating ? 'fill-brand text-brand' : 'fill-sand text-sand',
           )}
         />
       ))}
@@ -31,7 +29,7 @@ function TestimonialRating({ rating }: { rating: number }) {
 }
 
 const navButtonClasses =
-  'inline-flex items-center justify-center rounded-md border border-gray-300 p-2 text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-full border border-brand p-2 text-brand transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-brand';
 
 export function TestimonialsSection({
   title,
@@ -74,7 +72,7 @@ export function TestimonialsSection({
     <Section>
       <div className="flex flex-col gap-8">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+          <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">
             {title}
           </h2>
           <div className="flex gap-2">
@@ -106,17 +104,19 @@ export function TestimonialsSection({
                 key={testimonial.id}
                 className="min-w-0 flex-[0_0_100%] pl-6 sm:flex-[0_0_50%] lg:flex-[0_0_33.3333%]"
               >
-                <div className="flex h-full flex-col gap-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+                <div className="flex h-full flex-col gap-4 rounded-lg border border-sand bg-white p-6 shadow-sm">
                   {testimonial.rating !== undefined && (
                     <TestimonialRating rating={testimonial.rating} />
                   )}
-                  <p className="text-gray-700">“{testimonial.quote}”</p>
+                  <p className="font-serif text-lg italic text-ink">
+                    “{testimonial.quote}”
+                  </p>
                   <div className="mt-auto">
-                    <p className="font-semibold text-gray-900">
+                    <p className="font-semibold text-ink">
                       {testimonial.authorName}
                     </p>
                     {testimonial.authorRole && (
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-ink-muted">
                         {testimonial.authorRole}
                       </p>
                     )}

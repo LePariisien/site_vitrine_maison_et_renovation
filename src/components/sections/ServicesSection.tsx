@@ -13,7 +13,7 @@ export function ServicesSection({ title, id, services }: ServicesSectionProps) {
   return (
     <Section id={id}>
       <div className="flex flex-col gap-10">
-        <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+        <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">
           {title}
         </h2>
 

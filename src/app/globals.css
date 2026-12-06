@@ -9,8 +9,42 @@ html {
   scroll-padding-top: 64px;
 }
 
-body {
-  background: #ffffff;
-  color: #171717;
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  /* Fond blanc cassé et police de texte de la charte. L'admin garde son
+     propre fond (voir src/app/(admin)/admin/layout.tsx). */
+  body {
+    @apply bg-ivory font-sans text-ink;
+  }
+}
+
+@layer utilities {
+  /* Apparition douce, réservée aux contenus au-dessus de la ligne de
+     flottaison (voir HeroSection). */
+  .animate-fade-in-up {
+    animation: fade-in-up 0.7s ease-out both;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respecte le réglage système « réduire les animations » : toutes les
+   animations et transitions du site deviennent instantanées. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

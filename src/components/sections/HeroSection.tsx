@@ -9,13 +9,13 @@ type HeroSectionProps = {
 
 export function HeroSection({ content: heroContent }: HeroSectionProps) {
   return (
-    <Section className="bg-gradient-to-br from-blue-50 via-white to-white">
+    <Section className="bg-gradient-to-br from-sand-light via-ivory to-ivory">
       <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
-        <div className="flex flex-col gap-6">
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
+        <div className="animate-fade-in-up flex flex-col gap-6">
+          <h1 className="font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl lg:text-6xl">
             {heroContent.title}
           </h1>
-          <p className="text-lg text-gray-600">{heroContent.subtitle}</p>
+          <p className="text-lg text-ink-muted">{heroContent.subtitle}</p>
           <div className="flex flex-wrap gap-4">
             <Button variant="primary" href={heroContent.primaryButton.href}>
               {heroContent.primaryButton.label}
@@ -25,7 +25,7 @@ export function HeroSection({ content: heroContent }: HeroSectionProps) {
             </Button>
           </div>
           {heroContent.trustIndicator && (
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-ink-muted">
               {heroContent.trustIndicator}
             </p>
           )}

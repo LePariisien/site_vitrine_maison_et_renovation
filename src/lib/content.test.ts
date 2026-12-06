@@ -41,7 +41,7 @@ describe('getSiteIdentity', () => {
 
     const identity = await getSiteIdentity();
 
-    expect(identity.name).toBe('Template Vitrine');
+    expect(identity.name).toBe('Maison & Rénovation');
     expect(identity.logoUrl).toBe('/images/logo.png');
     expect(identity.logoHeight).toBe(64);
   });

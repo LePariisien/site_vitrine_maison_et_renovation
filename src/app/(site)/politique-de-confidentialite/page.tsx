@@ -10,7 +10,7 @@ export default async function PolitiqueDeConfidentialitePage() {
     <Section>
       <div className="flex flex-col gap-10">
         <div className="flex flex-col gap-4">
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          <h1 className="font-serif text-4xl font-semibold text-ink sm:text-5xl">
             {page.title}
           </h1>
           <div className="rounded-md border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
@@ -23,11 +23,11 @@ export default async function PolitiqueDeConfidentialitePage() {
           {page.sections.map((section, index) => (
             <section key={index} className="flex flex-col gap-2">
               {section.heading && (
-                <h2 className="text-xl font-semibold text-gray-900">
+                <h2 className="font-serif text-2xl font-semibold text-ink">
                   {section.heading}
                 </h2>
               )}
-              <p className="text-gray-600">{section.body}</p>
+              <p className="text-ink-muted">{section.body}</p>
             </section>
           ))}
         </div>

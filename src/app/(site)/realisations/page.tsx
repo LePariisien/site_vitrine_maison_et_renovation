@@ -10,7 +10,7 @@ export default async function RealisationsPage() {
   return (
     <Section>
       <div className="flex flex-col gap-10">
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        <h1 className="font-serif text-4xl font-semibold text-ink sm:text-5xl">
           Réalisations
         </h1>
 

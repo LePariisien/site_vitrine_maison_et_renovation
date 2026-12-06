@@ -31,9 +31,18 @@ describe('Navigation', () => {
   it('never marks anchor links (containing "#") as active, regardless of pathname', () => {
     render(<Navigation />);
 
-    expect(screen.getByRole('link', { name: 'Services' })).not.toHaveAttribute(
-      'aria-current',
-    );
+    expect(
+      screen.getByRole('link', { name: 'Prestations' }),
+    ).not.toHaveAttribute('aria-current');
+  });
+
+  it('only links to pages that already exist (no broken links)', () => {
+    render(<Navigation />);
+
+    const hrefs = screen
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'));
+    expect(hrefs).toEqual(['/', '/#services', '/realisations', '/a-propos']);
   });
 
   it('does not render a "Contact" link (covered by the Header CTA button)', () => {

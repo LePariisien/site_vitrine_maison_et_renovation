@@ -22,8 +22,10 @@ export function Navigation() {
             href={item.href}
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'text-sm font-medium transition-colors hover:text-blue-600',
-              isActive ? 'text-blue-600' : 'text-gray-700',
+              'text-sm font-medium transition-colors duration-200 hover:text-brand',
+              isActive
+                ? 'text-brand underline decoration-sand-dark decoration-2 underline-offset-8'
+                : 'text-ink-muted',
             )}
           >
             {item.label}

@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 
 const MENU_PANEL_ID = 'mobile-menu-panel';
 
-// Sur desktop, "Contact" est le bouton bleu du Header (masqué sur mobile).
+// Sur desktop, "Contact" est le bouton principal du Header (masqué sur mobile).
 const CONTACT_ITEM: NavItem = { label: 'Contact', href: '/#contact' };
 
 export function MobileMenu() {
@@ -37,7 +37,7 @@ export function MobileMenu() {
         aria-controls={MENU_PANEL_ID}
         aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
         onClick={() => setIsOpen((open) => !open)}
-        className="inline-flex items-center justify-center rounded-md p-2 text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+        className="inline-flex items-center justify-center rounded-md p-2 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
       >
         {isOpen ? (
           <X className="h-6 w-6" aria-hidden="true" />
@@ -49,7 +49,7 @@ export function MobileMenu() {
       <div
         id={MENU_PANEL_ID}
         className={cn(
-          'absolute right-0 top-full z-50 mt-2 w-48 rounded-md border border-gray-200 bg-white py-2 shadow-md',
+          'absolute right-0 top-full z-50 mt-2 w-56 rounded-md border border-sand bg-ivory py-2 shadow-md',
           isOpen ? 'block' : 'hidden',
         )}
       >
@@ -58,7 +58,7 @@ export function MobileMenu() {
             key={item.href}
             href={item.href}
             onClick={() => setIsOpen(false)}
-            className="block px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-blue-600"
+            className="block px-4 py-2 text-sm font-medium text-ink hover:bg-sand-light hover:text-brand"
           >
             {item.label}
           </Link>
